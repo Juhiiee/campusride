@@ -1,19 +1,25 @@
 @import "tailwindcss";
 
+/* Scan Laravel Blade templates and JavaScript files */
+@source '../../resources/views/**/*.blade.php';
+@source '../../resources/js/**/*.js';
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/* CampusRide Design System */
 @theme {
-    --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-    --font-serif: Georgia, "Times New Roman", serif;
+    /* Primary brand colours */
+    --color-ripe-olive: #606c38;
+    --color-clary-sage: #a3b18a;
 
-    --color-olive: #5f735d;
-    --color-olive-dark: #465744;
-    --color-sage: #aab9a3;
-    --color-sage-light: #dce3d7;
+    /* Neutral colours */
+    --color-alabaster: #f7f5eb;
+    --color-accessible-beige: #d6cfc0;
 
-    --color-alabaster: #f5f2e8;
-    --color-beige: #d8d1bd;
-    --color-ink: #183027;
-    --color-muted: #66736a;
+    /* Typography */
+    --font-sans:
+        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
 }

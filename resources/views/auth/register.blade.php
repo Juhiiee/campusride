@@ -1,411 +1,530 @@
 @extends('layouts.app')
 
+@section('title', 'Student Registration | CampusRide')
+
 @section('content')
 
-<div class="min-h-[calc(100vh-5rem)] bg-[#F4F1E7] px-4 py-8 sm:px-6 lg:px-8">
+<main class="px-4 py-12 sm:px-6">
 
-    {{-- Background decoration --}}
-    <div class="pointer-events-none fixed inset-0 overflow-hidden">
-        <div class="absolute -left-32 top-20 h-72 w-72 rounded-full bg-[#DCE4D4]/50 blur-3xl"></div>
-        <div class="absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-[#DDD8C8]/40 blur-3xl"></div>
-    </div>
+    <div class="mx-auto w-full max-w-2xl">
 
+        {{-- Page Heading --}}
+        <div class="mb-8 text-center">
 
-    {{-- Registration Card --}}
-    <div class="relative mx-auto flex min-h-[520px] w-full max-w-4xl overflow-hidden rounded-[24px] border border-[#DDD8C8] bg-white shadow-[0_16px_45px_rgba(47,65,51,0.10)]">
+            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#606C38] text-2xl font-bold text-white shadow-sm">
+                C
+            </div>
 
-        <div class="grid w-full lg:grid-cols-[1.05fr_0.95fr]">
+            <h1 class="mt-4 text-3xl font-bold tracking-tight">
+                Create your account
+            </h1>
 
-
-            {{-- ================================================= --}}
-            {{-- LEFT SIDE                                        --}}
-            {{-- ================================================= --}}
-
-            <section class="relative overflow-hidden bg-[#E8ECDF] px-7 py-8 sm:px-9 lg:px-10">
-
-                {{-- Decorative circles --}}
-                <div class="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#D2DCCB]/60"></div>
-
-                <div class="absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-[#D7DFD0]/50"></div>
-
-
-                {{-- Brand --}}
-                <div class="relative z-10">
-
-                    <a href="{{ url('/') }}" class="inline-block">
-
-                        <div class="text-2xl font-bold tracking-tight text-[#17342C]">
-                            CampusRide
-                        </div>
-
-                        <div class="mt-1 text-[9px] font-medium uppercase tracking-[0.28em] text-[#667765]">
-                            University Carpool
-                        </div>
-
-                    </a>
-
-                </div>
-
-
-                {{-- Main message --}}
-                <div class="relative z-10 mt-10 max-w-sm">
-
-                    <p class="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#65755F]">
-                        Join the campus community
-                    </p>
-
-                    <h2 class="mt-3 font-serif text-3xl leading-tight text-[#17342C] sm:text-4xl">
-                        Your journey
-                        <br>
-                        <span class="italic text-[#71816C]">
-                            starts here.
-                        </span>
-                    </h2>
-
-                    <p class="mt-4 max-w-xs text-sm leading-6 text-[#5F6D61]">
-                        Create your CampusRide account and connect
-                        with students travelling to and from campus.
-                    </p>
-
-                </div>
-
-
-                {{-- ================================================= --}}
-                {{-- SIMPLE ROUTE ILLUSTRATION                         --}}
-                {{-- ================================================= --}}
-
-                <div class="relative z-10 mt-9">
-
-                    <div class="relative h-28 w-full max-w-sm">
-
-                        <svg
-                            viewBox="0 0 400 120"
-                            class="absolute inset-0 h-full w-full"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                        >
-
-                            {{-- Route shadow --}}
-                            <path
-                                d="M35 82
-                                   C95 20, 125 25, 175 58
-                                   C220 88, 255 92, 300 45
-                                   C325 20, 350 27, 370 38"
-                                stroke="#C2CCBC"
-                                stroke-width="10"
-                                stroke-linecap="round"
-                                opacity="0.45"
-                            />
-
-                            {{-- Route --}}
-                            <path
-                                d="M35 82
-                                   C95 20, 125 25, 175 58
-                                   C220 88, 255 92, 300 45
-                                   C325 20, 350 27, 370 38"
-                                stroke="#61745F"
-                                stroke-width="3"
-                                stroke-linecap="round"
-                                stroke-dasharray="7 8"
-                            />
-
-                        </svg>
-
-
-                        {{-- Starting point --}}
-                        <div class="absolute bottom-5 left-5 flex flex-col items-center">
-
-                            <div class="flex h-9 w-9 items-center justify-center rounded-full bg-[#61745F] shadow-sm">
-                                <div class="h-2.5 w-2.5 rounded-full bg-white"></div>
-                            </div>
-
-                            <span class="mt-2 text-[10px] font-medium text-[#536252]">
-                                Your location
-                            </span>
-
-                        </div>
-
-
-                        {{-- Destination --}}
-                        <div class="absolute right-3 top-2 flex flex-col items-center">
-
-                            <div class="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#61745F] bg-[#F4F1E7] shadow-sm">
-
-                                <svg
-                                    class="h-4 w-4 text-[#536252]"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.8"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"
-                                    />
-
-                                    <circle
-                                        cx="12"
-                                        cy="9"
-                                        r="2.3"
-                                    />
-
-                                </svg>
-
-                            </div>
-
-                            <span class="mt-2 text-[10px] font-medium text-[#536252]">
-                                Campus
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                {{-- Bottom message --}}
-                <div class="absolute bottom-7 left-7 hidden text-xs italic text-[#71816C] sm:block lg:left-10">
-                    Better journeys begin together.
-                </div>
-
-            </section>
-
-
-
-            {{-- ================================================= --}}
-            {{-- RIGHT SIDE — REGISTER FORM                       --}}
-            {{-- ================================================= --}}
-
-            <section class="flex items-center justify-center bg-[#FFFDF9] px-7 py-8 sm:px-9 lg:px-10">
-
-                <div class="w-full max-w-sm">
-
-
-                    {{-- Back to login --}}
-                    <div class="mb-5">
-
-                        <a
-                            href="{{ route('login') }}"
-                            class="text-xs font-medium text-[#61745F] transition hover:text-[#17342C]"
-                        >
-                            ← Back to login
-                        </a>
-
-                    </div>
-
-
-                    {{-- Heading --}}
-                    <div class="mb-5">
-
-                        <p class="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#71816C]">
-                            New here?
-                        </p>
-
-                        <h1 class="mt-2 font-serif text-3xl leading-tight text-[#17342C]">
-                            Create your account
-                        </h1>
-
-                        <p class="mt-2 text-sm leading-5 text-[#687568]">
-                            Join your university ride-sharing community.
-                        </p>
-
-                    </div>
-
-
-                    {{-- Validation errors --}}
-                    @if ($errors->any())
-
-                        <div class="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
-
-                            <ul class="space-y-1">
-
-                                @foreach ($errors->all() as $error)
-
-                                    <li>{{ $error }}</li>
-
-                                @endforeach
-
-                            </ul>
-
-                        </div>
-
-                    @endif
-
-
-                    {{-- Registration form --}}
-                    <form
-                        method="POST"
-                        action="{{ route('register') }}"
-                        class="space-y-3.5"
-                    >
-
-                        @csrf
-
-
-                        {{-- Full Name --}}
-                        <div>
-
-                            <label
-                                for="name"
-                                class="mb-1.5 block text-xs font-semibold text-[#26382E]"
-                            >
-                                Full Name
-                            </label>
-
-                            <input
-                                id="name"
-                                name="name"
-                                type="text"
-                                value="{{ old('name') }}"
-                                required
-                                autofocus
-                                autocomplete="name"
-                                placeholder="Your full name"
-                                class="w-full rounded-xl border border-[#D9D5C8] bg-[#F8F6EF] px-3.5 py-3 text-sm text-[#26382E] outline-none transition placeholder:text-[#A6AAA2] focus:border-[#61745F] focus:bg-white focus:ring-2 focus:ring-[#DCE4D4]"
-                            >
-
-                        </div>
-
-
-                        {{-- Student ID --}}
-                        <div>
-
-                            <label
-                                for="student_id"
-                                class="mb-1.5 block text-xs font-semibold text-[#26382E]"
-                            >
-                                Student ID
-                            </label>
-
-                            <input
-                                id="student_id"
-                                name="student_id"
-                                type="text"
-                                value="{{ old('student_id') }}"
-                                required
-                                autocomplete="off"
-                                placeholder="e.g. 25CS301PG00001"
-                                class="w-full rounded-xl border border-[#D9D5C8] bg-[#F8F6EF] px-3.5 py-3 text-sm text-[#26382E] outline-none transition placeholder:text-[#A6AAA2] focus:border-[#61745F] focus:bg-white focus:ring-2 focus:ring-[#DCE4D4]"
-                            >
-
-                        </div>
-
-
-                        {{-- University Email --}}
-                        <div>
-
-                            <label
-                                for="email"
-                                class="mb-1.5 block text-xs font-semibold text-[#26382E]"
-                            >
-                                University Email
-                            </label>
-
-                            <input
-                                id="email"
-                                name="email"
-                                type="email"
-                                value="{{ old('email') }}"
-                                required
-                                autocomplete="email"
-                                placeholder="you@university.edu"
-                                class="w-full rounded-xl border border-[#D9D5C8] bg-[#F8F6EF] px-3.5 py-3 text-sm text-[#26382E] outline-none transition placeholder:text-[#A6AAA2] focus:border-[#61745F] focus:bg-white focus:ring-2 focus:ring-[#DCE4D4]"
-                            >
-
-                        </div>
-
-
-                        {{-- Password --}}
-                        <div>
-
-                            <label
-                                for="password"
-                                class="mb-1.5 block text-xs font-semibold text-[#26382E]"
-                            >
-                                Password
-                            </label>
-
-                            <input
-                                id="password"
-                                name="password"
-                                type="password"
-                                required
-                                autocomplete="new-password"
-                                placeholder="Create a password"
-                                class="w-full rounded-xl border border-[#D9D5C8] bg-[#F8F6EF] px-3.5 py-3 text-sm text-[#26382E] outline-none transition placeholder:text-[#A6AAA2] focus:border-[#61745F] focus:bg-white focus:ring-2 focus:ring-[#DCE4D4]"
-                            >
-
-                        </div>
-
-
-                        {{-- Confirm Password --}}
-                        <div>
-
-                            <label
-                                for="password_confirmation"
-                                class="mb-1.5 block text-xs font-semibold text-[#26382E]"
-                            >
-                                Confirm Password
-                            </label>
-
-                            <input
-                                id="password_confirmation"
-                                name="password_confirmation"
-                                type="password"
-                                required
-                                autocomplete="new-password"
-                                placeholder="Repeat your password"
-                                class="w-full rounded-xl border border-[#D9D5C8] bg-[#F8F6EF] px-3.5 py-3 text-sm text-[#26382E] outline-none transition placeholder:text-[#A6AAA2] focus:border-[#61745F] focus:bg-white focus:ring-2 focus:ring-[#DCE4D4]"
-                            >
-
-                        </div>
-
-
-                        {{-- Create Account --}}
-                        <button
-                            type="submit"
-                            class="mt-1 w-full rounded-xl bg-[#61745F] px-5 py-3 text-sm font-semibold text-white transition duration-200 hover:bg-[#50634F] focus:outline-none focus:ring-2 focus:ring-[#61745F] focus:ring-offset-2"
-                        >
-                            Create account
-                        </button>
-
-                    </form>
-
-
-                    {{-- Login link --}}
-                    <div class="mt-5 border-t border-[#E5E0D4] pt-5 text-center">
-
-                        <p class="text-xs text-[#687568]">
-
-                            Already have an account?
-
-                            <a
-                                href="{{ route('login') }}"
-                                class="ml-1 font-semibold text-[#61745F] transition hover:text-[#17342C]"
-                            >
-                                Sign in
-                            </a>
-
-                        </p>
-
-                    </div>
-
-
-                    {{-- Tagline --}}
-                    <p class="mt-5 text-center font-serif text-xs italic text-[#899287]">
-                        Find your way. Share the journey.
-                    </p>
-
-                </div>
-
-            </section>
+            <p class="mt-2 text-[#727665]">
+                Join your Saurashtra University community.
+            </p>
 
         </div>
 
+
+        {{-- Registration Card --}}
+        <section class="rounded-2xl border border-[#E0DDCF] bg-white p-6 shadow-sm sm:p-9">
+
+            <div class="mb-8">
+
+                <h2 class="text-2xl font-bold">
+                    Student Registration
+                </h2>
+
+                <p class="mt-2 text-sm leading-6 text-[#727665]">
+                    Register using your university student details.
+                    Your account will require administrator verification
+                    before you can access CampusRide features.
+                </p>
+
+            </div>
+
+
+            {{-- Validation Errors --}}
+            @if ($errors->any())
+
+                <div class="mb-6 rounded-xl border border-red-200 bg-red-50 p-4"
+                     role="alert">
+
+                    <p class="font-semibold text-red-700">
+                        Please correct the following errors:
+                    </p>
+
+                    <ul class="mt-2 list-inside list-disc space-y-1 text-sm text-red-600">
+
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+
+                    </ul>
+
+                </div>
+
+            @endif
+
+
+            {{-- Registration Form --}}
+            <form
+                id="registrationForm"
+                method="POST"
+                action="{{ route('register.store') }}"
+                class="space-y-6">
+
+                @csrf
+
+
+                {{-- Account Details --}}
+                <div>
+
+                    <h3 class="text-lg font-bold">
+                        Account Details
+                    </h3>
+
+                    <p class="mt-1 text-sm text-[#727665]">
+                        Enter the email address and password you want to use.
+                    </p>
+
+                </div>
+
+
+                {{-- Email --}}
+                <div>
+
+                    <label for="email"
+                           class="mb-2 block text-sm font-semibold">
+                        Email address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ old('email') }}"
+                        required
+                        autocomplete="email"
+                        placeholder="Enter your email address"
+                        class="w-full rounded-xl border border-[#D6CFC0] px-4 py-3 outline-none transition placeholder:text-gray-400 focus:border-[#606C38] focus:ring-2 focus:ring-[#A3B18A]/40"
+                    >
+
+                    @error('email')
+                        <p class="mt-1 text-sm text-red-600">
+                            {{ $message }}
+                        </p>
+                    @enderror
+
+                </div>
+
+
+                {{-- Password Fields --}}
+                <div class="grid gap-5 sm:grid-cols-2">
+
+                    <div>
+
+                        <label for="password"
+                               class="mb-2 block text-sm font-semibold">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            required
+                            autocomplete="new-password"
+                            placeholder="Minimum 8 characters"
+                            class="w-full rounded-xl border border-[#D6CFC0] px-4 py-3 outline-none transition placeholder:text-gray-400 focus:border-[#606C38] focus:ring-2 focus:ring-[#A3B18A]/40"
+                        >
+
+                        @error('password')
+                            <p class="mt-1 text-sm text-red-600">
+                                {{ $message }}
+                            </p>
+                        @enderror
+
+                    </div>
+
+
+                    <div>
+
+                        <label for="password_confirmation"
+                               class="mb-2 block text-sm font-semibold">
+                            Confirm password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password_confirmation"
+                            name="password_confirmation"
+                            required
+                            autocomplete="new-password"
+                            placeholder="Re-enter password"
+                            class="w-full rounded-xl border border-[#D6CFC0] px-4 py-3 outline-none transition placeholder:text-gray-400 focus:border-[#606C38] focus:ring-2 focus:ring-[#A3B18A]/40"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                {{-- University Details --}}
+                <div class="border-t border-[#E0DDCF] pt-6">
+
+                    <h3 class="text-lg font-bold">
+                        University Details
+                    </h3>
+
+                    <p class="mt-1 text-sm leading-6 text-[#727665]">
+                        Enter your enrollment number to retrieve your
+                        registered university details.
+                    </p>
+
+                </div>
+
+
+                {{-- Enrollment Number --}}
+                <div>
+
+                    <label for="enrollment_number"
+                           class="mb-2 block text-sm font-semibold">
+                        Enrollment number
+                    </label>
+
+                    <div class="flex flex-col gap-3 sm:flex-row">
+
+                        <input
+                            type="text"
+                            id="enrollment_number"
+                            name="enrollment_number"
+                            value="{{ old('enrollment_number') }}"
+                            required
+                            placeholder="Enter your enrollment number"
+                            class="min-w-0 flex-1 rounded-xl border border-[#D6CFC0] px-4 py-3 outline-none transition placeholder:text-gray-400 focus:border-[#606C38] focus:ring-2 focus:ring-[#A3B18A]/40"
+                        >
+
+                        <button
+                            type="button"
+                            id="lookupStudent"
+                            class="rounded-xl bg-[#606C38] px-5 py-3 font-semibold text-white transition hover:bg-[#48552A] disabled:cursor-not-allowed disabled:opacity-50">
+
+                            Check number
+
+                        </button>
+
+                    </div>
+
+
+                    <p
+                        id="lookupMessage"
+                        role="status"
+                        aria-live="polite"
+                        class="mt-2 text-sm">
+                    </p>
+
+
+                    @error('enrollment_number')
+                        <p class="mt-1 text-sm text-red-600">
+                            {{ $message }}
+                        </p>
+                    @enderror
+
+                </div>
+
+
+                {{-- Retrieved Student Name --}}
+                <div>
+
+                    <label for="name"
+                           class="mb-2 block text-sm font-semibold">
+                        Full name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value="{{ old('name') }}"
+                        required
+                        readonly
+                        placeholder="Automatically filled after verification"
+                        class="w-full cursor-not-allowed rounded-xl border border-[#D6CFC0] bg-[#F7F5EB] px-4 py-3 text-[#48552A]"
+                    >
+
+                </div>
+
+
+                {{-- Department and Programme --}}
+                <div class="grid gap-5 sm:grid-cols-2">
+
+                    <div>
+
+                        <label for="department"
+                               class="mb-2 block text-sm font-semibold">
+                            Department
+                        </label>
+
+                        <input
+                            type="text"
+                            id="department"
+                            name="department"
+                            value="{{ old('department') }}"
+                            required
+                            readonly
+                            placeholder="Automatically filled"
+                            class="w-full cursor-not-allowed rounded-xl border border-[#D6CFC0] bg-[#F7F5EB] px-4 py-3 text-[#48552A]"
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <label for="program"
+                               class="mb-2 block text-sm font-semibold">
+                            Programme
+                        </label>
+
+                        <input
+                            type="text"
+                            id="program"
+                            name="program"
+                            value="{{ old('program') }}"
+                            required
+                            readonly
+                            placeholder="Automatically filled"
+                            class="w-full cursor-not-allowed rounded-xl border border-[#D6CFC0] bg-[#F7F5EB] px-4 py-3 text-[#48552A]"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                {{-- Verification Notice --}}
+                <div class="rounded-xl border border-[#D6CFC0] bg-[#F7F5EB] p-4">
+
+                    <p class="text-sm font-semibold text-[#48552A]">
+                        <span class="mr-1">🎓</span>
+                        Student verification required
+                    </p>
+
+                    <p class="mt-1 text-sm leading-6 text-[#727665]">
+                        After registration, your account will remain pending
+                        until an administrator verifies your student details.
+                    </p>
+
+                </div>
+
+
+                {{-- Submit --}}
+                <button
+                    type="submit"
+                    id="registerButton"
+                    disabled
+                    class="w-full rounded-xl bg-[#606C38] px-5 py-3.5 font-semibold text-white shadow-sm transition hover:bg-[#48552A] disabled:cursor-not-allowed disabled:opacity-50">
+
+                    Create Student Account
+
+                </button>
+
+                <p class="text-center text-xs text-[#858978]">
+                    First verify your enrollment number to enable registration.
+                </p>
+
+            </form>
+
+
+            {{-- Login Link --}}
+            <p class="mt-7 text-center text-sm text-[#727665]">
+
+                Already have an account?
+
+                <a href="{{ route('login') }}"
+                   class="font-semibold text-[#606C38] hover:underline">
+                    Log in here
+                </a>
+
+            </p>
+
+        </section>
+
     </div>
 
-</div>
+</main>
+
+
+{{-- Enrollment Number Lookup --}}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const form = document.getElementById('registrationForm');
+
+    const enrollmentInput = document.getElementById('enrollment_number');
+    const lookupButton = document.getElementById('lookupStudent');
+    const lookupMessage = document.getElementById('lookupMessage');
+
+    const nameInput = document.getElementById('name');
+    const departmentInput = document.getElementById('department');
+    const programInput = document.getElementById('program');
+
+    const registerButton = document.getElementById('registerButton');
+
+    let verifiedEnrollmentNumber = '';
+
+
+    function clearStudentDetails() {
+
+        nameInput.value = '';
+        departmentInput.value = '';
+        programInput.value = '';
+
+        verifiedEnrollmentNumber = '';
+
+        registerButton.disabled = true;
+        registerButton.classList.add('opacity-50', 'cursor-not-allowed');
+
+    }
+
+
+    function showMessage(message, type) {
+
+        lookupMessage.textContent = message;
+
+        lookupMessage.className = 'mt-2 text-sm ' +
+            (type === 'success'
+                ? 'text-green-700'
+                : 'text-red-600');
+
+    }
+
+
+    clearStudentDetails();
+
+
+    enrollmentInput.addEventListener('input', function () {
+
+        clearStudentDetails();
+        lookupMessage.textContent = '';
+
+    });
+
+
+    lookupButton.addEventListener('click', async function () {
+
+        const enrollmentNumber = enrollmentInput.value.trim();
+
+        clearStudentDetails();
+
+        if (!enrollmentNumber) {
+
+            showMessage(
+                'Please enter your enrollment number.',
+                'error'
+            );
+
+            return;
+
+        }
+
+
+        lookupButton.disabled = true;
+        lookupButton.textContent = 'Checking...';
+
+
+        try {
+
+            const response = await fetch(
+                @json(route('enrollment.lookup')),
+                {
+                    method: 'POST',
+
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+
+                        'X-CSRF-TOKEN': document.querySelector(
+                            'meta[name="csrf-token"]'
+                        ).content
+                    },
+
+                    body: JSON.stringify({
+                        enrollment_number: enrollmentNumber
+                    })
+                }
+            );
+
+
+            const data = await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.message || 'Unable to verify enrollment number.'
+                );
+
+            }
+
+
+            nameInput.value = data.student_name;
+            departmentInput.value = data.department;
+            programInput.value = data.program;
+
+            verifiedEnrollmentNumber = enrollmentNumber;
+
+            registerButton.disabled = false;
+
+            registerButton.classList.remove(
+                'opacity-50',
+                'cursor-not-allowed'
+            );
+
+
+            showMessage(
+                'Enrollment number verified. Your university details have been retrieved.',
+                'success'
+            );
+
+
+        } catch (error) {
+
+            clearStudentDetails();
+
+            showMessage(error.message, 'error');
+
+
+        } finally {
+
+            lookupButton.disabled = false;
+            lookupButton.textContent = 'Check number';
+
+        }
+
+    });
+
+
+    form.addEventListener('submit', function (event) {
+
+        if (
+            !verifiedEnrollmentNumber ||
+            enrollmentInput.value.trim() !== verifiedEnrollmentNumber
+        ) {
+
+            event.preventDefault();
+
+            showMessage(
+                'Please verify your enrollment number before registering.',
+                'error'
+            );
+
+        }
+
+    });
+
+});
+</script>
 
 @endsection

@@ -1,32 +1,28 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <meta charset="utf-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1"
-    >
-
-    <title>
-        {{ $title ?? 'CampusRide' }}
-    </title>
+    <title>@yield('title', 'CampusRide | Saurashtra University')</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-
+    @stack('styles')
 </head>
 
-<body class="min-h-screen bg-[#F4F1E7] text-[#26382E] antialiased">
+<body class="min-h-screen flex flex-col bg-[#F7F5EB] text-[#283618] antialiased">
 
-    @auth
-        @include('components.navbar')
-    @endauth
+    @include('partials.navbar')
 
-    <main>
+    <main class="flex-1">
         @yield('content')
     </main>
+
+    @include('partials.footer')
+
+    @stack('scripts')
 
 </body>
 

@@ -1,1 +1,11 @@
 *.sqlite*
+# Environment files
+.env.*
+!.env.example
+
+# Local database files
+*.sqlite
+*.sqlite3
+
+# Laravel logs
+/storage/logs/*

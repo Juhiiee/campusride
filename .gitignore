@@ -25,3 +25,17 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Environment files
+.env.*
+!.env.example
+
+# Local database files
+*.sqlite
+*.sqlite3
+
+# Laravel logs
+/storage/logs/*
+
+# Local backup views
+/resources/views/rides/create-backup.blade.php

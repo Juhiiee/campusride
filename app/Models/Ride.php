@@ -5,33 +5,53 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Models\User;
 
 class Ride extends Model
 {
     protected $fillable = [
-        'user_id',
+        'driver_id',
         'vehicle_id',
-        'pickup_location',
+        'origin',
         'destination',
-        'travel_date',
-        'departure_time',
-        'available_seats',
-        'status',
+        'origin_latitude',
+        'origin_longitude',
+        'destination_latitude',
+        'destination_longitude',
+        'route_geometry',
+        'departure_at',
+        'started_at',
+        'completed_at',
+        'seats_offered',
+        'total_cost',
+        'cost_per_seat',
+        'distance_km',
+        'cost_per_km',
         'notes',
+        'status',
     ];
 
     protected function casts(): array
     {
         return [
-            'travel_date' => 'date',
-            'departure_time' => 'datetime:H:i',
+            'departure_at' => 'datetime',
+            'started_at' => 'datetime',
+            'completed_at' => 'datetime',
+            'total_cost' => 'decimal:2',
+            'cost_per_seat' => 'decimal:2',
+            'distance_km' => 'decimal:3',
+            'cost_per_km' => 'decimal:2',
+            'route_geometry' => 'array',
         ];
     }
 
-    public function user(): BelongsTo
+    public function driver(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'driver_id');
+    }
+
+    public function contributions(): HasMany
+    {
+        return $this->hasMany(RideParticipantContribution::class);
     }
 
     public function vehicle(): BelongsTo
@@ -39,8 +59,14 @@ class Ride extends Model
         return $this->belongsTo(Vehicle::class);
     }
 
-    public function rideBookings(): HasMany
+    public function bookings(): HasMany
     {
-        return $this->hasMany(RideBooking::class);
+        return $this->hasMany(Booking::class);
+    }
+
+    public function confirmedBookings(): HasMany
+    {
+        return $this->hasMany(Booking::class)
+            ->where('status', 'confirmed');
     }
 }
